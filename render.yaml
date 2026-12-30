@@ -1,0 +1,28 @@
+# Render Blueprint — خدمة Docker مع قرص دائم لقاعدة SQLite.
+# الأسرار لا تُكتب هنا: sync:false تعني أن Render سيطلب قيمتها في لوحة التحكم.
+services:
+  - type: web
+    name: barber-booking
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    plan: starter
+    region: frankfurt
+    healthCheckPath: /healthz
+    disk:
+      name: barber-data
+      mountPath: /data
+      sizeGB: 1
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: DATABASE_PATH
+        value: /data/barber.db
+      # كلمة مرور /admin: اخترها بنفسك في لوحة Render (12 حرفًا على الأقل)
+      - key: ADMIN_PASSWORD
+        sync: false
+      # سر جلسة الأدمن: سلسلة عشوائية 32 حرفًا على الأقل (openssl rand -hex 32)
+      - key: SESSION_SECRET
+        sync: false
+      # رابط التطبيق العام بعد ربط النطاق، مثال https://booking.example.com
+      - key: PUBLIC_URL
+        sync: false

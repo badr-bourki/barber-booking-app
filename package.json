@@ -1,0 +1,47 @@
+{
+  "dependencies": {
+    "@fontsource/tajawal": "^6.0.0",
+    "@libsql/client": "^0.18.0",
+    "express": "^4.21.2",
+    "qrcode": "^1.5.4",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "description": "تطبيق حجز مواعيد محل حلاقة — React + Express + libSQL/Turso، عربي RTL، PWA و QR",
+  "devDependencies": {
+    "@types/express": "^4.17.21",
+    "@types/node": "^24.0.0",
+    "@types/qrcode": "^1.5.5",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "@vitejs/plugin-react": "^4.3.4",
+    "autoprefixer": "^10.4.20",
+    "concurrently": "^9.1.0",
+    "postcss": "^8.4.49",
+    "sharp": "^0.35.6",
+    "tailwindcss": "^3.4.17",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2",
+    "vite": "^6.0.7"
+  },
+  "engines": {
+    "node": ">=22.5"
+  },
+  "name": "barber-booking-app",
+  "private": true,
+  "scripts": {
+    "generate-icons": "node scripts/generate-icons.mjs",
+    "prebuild": "npm run generate-icons",
+    "build": "vite build && tsc -p tsconfig.server.json",
+    "build:server": "tsc -p tsconfig.server.json",
+    "dev": "concurrently -n server,client -c yellow,cyan \"tsx watch server/index.ts\" \"vite\"",
+    "dev:client": "vite",
+    "dev:server": "tsx watch server/index.ts",
+    "start": "node dist-server/index.js",
+    "test": "npm run build:server && node tests/run.mjs",
+    "typecheck": "tsc --noEmit && tsc -p tsconfig.server.json --noEmit && tsc -p tsconfig.api.json",
+    "backup": "node scripts/backup.mjs"
+  },
+  "type": "module",
+  "version": "1.0.0"
+}

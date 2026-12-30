@@ -1,0 +1,5 @@
+# مثال Caddy على VPS: HTTPS تلقائي من Let's Encrypt.
+# بدّل النطاق بنطاقك، وضعه في /etc/caddy/Caddyfile ثم: systemctl reload caddy
+booking.example.com {
+	reverse_proxy 127.0.0.1:3000
+}

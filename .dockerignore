@@ -1,0 +1,16 @@
+node_modules
+dist
+dist-server
+data/*.db
+data/*.db-*
+backups
+.env
+.env.*
+!.env.example
+design-concepts
+*.zip
+*.log
+.git
+.github
+.vscode
+.DS_Store

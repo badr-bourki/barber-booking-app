@@ -1,0 +1,27 @@
+# تشغيل على VPS: انسخ .env.example إلى .env واضبط الأسرار، ثم:
+#   docker compose up -d --build
+# المنفذ مربوط بـ localhost فقط؛ ضع Caddy أو Nginx أمامه لـ HTTPS (انظر README).
+services:
+  app:
+    build: .
+    container_name: barber-booking
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      NODE_ENV: production
+      PORT: "3000"
+      DATABASE_PATH: /data/barber.db
+    ports:
+      - "127.0.0.1:3000:3000"
+    volumes:
+      - barber-data:/data
+    healthcheck:
+      test: ["CMD-SHELL", "wget -q -O /dev/null http://127.0.0.1:3000/healthz || exit 1"]
+      interval: 30s
+      timeout: 5s
+      start_period: 10s
+      retries: 3
+
+volumes:
+  barber-data:

@@ -1,0 +1,14 @@
+# أيقونات PWA مولّدة من public/icon.svg أثناء البناء (prebuild)
+public/icon-192.png
+public/icon-512.png
+node_modules/
+dist/
+dist-server/
+data/*.db
+data/*.db-*
+backups/
+.env
+*.zip
+.vercel/
+.env.*
+!.env.example
