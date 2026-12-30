@@ -21,6 +21,7 @@ function startServer(extraEnv = {}) {
       DATABASE_URL: `file:${dbPath}`,
       TURSO_DATABASE_URL: '',
       TURSO_AUTH_TOKEN: '',
+      POSTGRES_URL: '',
       VERCEL: '',
       VERCEL_ENV: '',
       ADMIN_PASSWORD: 'test-admin-password',
@@ -247,7 +248,7 @@ try {
   assert.equal(shopAfterRestart.data.services.length, 5, 'no duplicate seed services');
   ok('إعادة التشغيل لا تكرر البيانات الأولية');
 
-  // على Vercel دون Turso يرفض الإقلاع بدل العمل بملف مؤقت يضيّع المواعيد
+  // على Vercel دون Supabase يرفض الإقلاع بدل العمل بملف مؤقت يضيّع المواعيد
   const refused = spawn('node', ['dist-server/index.js'], {
     env: {
       ...process.env,
@@ -259,6 +260,7 @@ try {
       SESSION_SECRET: 'a-very-long-random-session-secret-value',
       TURSO_DATABASE_URL: '',
       TURSO_AUTH_TOKEN: '',
+      POSTGRES_URL: '',
       DATABASE_URL: '',
       DATABASE_PATH: path.join(tmpDir, 'should-not-be-used.db'),
     },
@@ -269,9 +271,9 @@ try {
   refused.stderr.on('data', (d) => (refusedLog += d));
   const refusedExit = await new Promise((r) => refused.once('exit', r));
   assert.equal(refusedExit, 1, `expected refusal exit 1, log: ${refusedLog}`);
-  assert.match(refusedLog, /TURSO_DATABASE_URL/);
+  assert.match(refusedLog, /DATABASE_URL/);
   assert.ok(!fs.existsSync(path.join(tmpDir, 'should-not-be-used.db')), 'no silent local file on Vercel');
-  ok('رفض الإقلاع على Vercel دون Turso (لا ملف مؤقت صامت)');
+  ok('رفض الإقلاع على Vercel دون Supabase (لا ملف مؤقت صامت)');
 
   console.log(`\nAll ${passed} test groups passed.`);
 } finally {
